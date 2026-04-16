@@ -13,6 +13,13 @@ spring:
               uri: http://localhost:8080
               predicates:
                 - Path=/api/users/**
+            - id: board-service-jwt
+              uri: http://localhost:8081
+              predicates:
+                - Path=/api/boards
+                - Method=POST # 게시글 조회(METHOD GET)는 로그인 필요없다 가정.
+              filters:
+                - JwtAuthenticationFilter
             - id: board-service # /boards로 시작하는 모든 경로의 요청은 board-service(localhost:8081)으로 전달
               uri: http://localhost:8081
               predicates:
@@ -22,3 +29,6 @@ spring:
             #  uri: http://localhost:8082
             #  predicates:
             #    - Path=/points/**
+
+jwt:
+  secret: jscode-secret-1234-1234-1234-1234
